@@ -59,3 +59,11 @@
 ├── site.js                  # Global UI scripts (mobile drawer, lead capture, modals)
 ├── solutions.html           # Comprehensive hardware & solutions overview
 └── styles.css               # Unified enterprise design system & responsive media queries
+
+.
+📄 License & Copyright
+© 2010–2026 BMIT InfoTech & Telecom. All rights reserved.
+Unauthorized duplication of content, branding, or proprietary infrastructure assets is strictly prohibited.
+
+
+
