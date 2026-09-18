@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMIT Leads & Inquiries Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .leads-container {
+      max-width: 1320px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .leads-header {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      color: #059669;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid #a7f3d0;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse-live 1.5s infinite;
+    }
+    @keyframes pulse-live {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .leads-table-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table.leads-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    table.leads-table th {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 14px 16px;
+      white-space: nowrap;
+    }
+    table.leads-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-800);
+    }
+    table.leads-table tr:hover {
+      background: var(--slate-50);
+    }
+    .new-lead-row {
+      animation: highlight-row 2s ease-out;
+      background: #fef3c7 !important;
+    }
+    @keyframes highlight-row {
+      0% { background: #fde68a; }
+      100% { background: #FFFFFF; }
+    }
+    .badge-lead {
+      background: var(--blue-50);
+      color: var(--blue-600);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .no-leads {
+      text-align: center;
+      padding: 40px;
+      color: var(--slate-600);
+      font-size: 14px;
+    }
+
+    /* Instant Popup Alert Modal */
+    .lead-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      padding: 20px;
+    }
+    .lead-popup-overlay.active {
+      display: flex;
+      animation: popIn 0.3s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lead-popup-box {
+      background: #FFFFFF;
+      border-radius: 12px;
+      max-width: 540px;
+      width: 100%;
+      border-top: 6px solid #2563eb;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      padding: 28px;
+      text-align: left;
+    }
+    .lead-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .lead-popup-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .lead-popup-details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      display: grid;
+      gap: 8px;
+    }
+    .lead-popup-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .lead-popup-label {
+      color: #64748b;
+      font-weight: 600;
+    }
+    .lead-popup-val {
+      font-weight: 700;
+      color: #0f172a;
+      text-align: right;
+    }
+    .lead-popup-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-action-call {
+      flex: 1;
+      background: #2563eb;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+    .btn-action-wa {
+      flex: 1;
+      background: #25d366;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+    .btn-action-dismiss {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">BMIT</span>
+      <div class="brand-text">
+        <span class="brand-title">LEADS MANAGEMENT COCKPIT</span>
+        <span class="brand-sub">PAN-INDIA IT RENTALS</span>
+      </div>
+    </a>
+    <div class="header-right">
+      <button id="enable-notif-btn" class="btn btn-outline-light" style="font-size: 12px; padding: 6px 12px;">🔔 Enable Push Notifications</button>
+      <a href="inquiries.csv" download="BMIT-Inquiries.csv" class="btn btn-amber" style="font-size: 12px; padding: 6px 12px;">Download CSV 📥</a>
+      <a href="index.html" class="btn btn-secondary" style="font-size: 12px; padding: 6px 12px;">Back to Site</a>
+    </div>
+  </header>
+
+  <main class="leads-container">
+    <div class="leads-header">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+          <span class="section-tag" style="margin: 0;">REAL-TIME LEAD RADAR</span>
+          <span class="live-indicator"><span class="live-dot"></span> LIVE LISTENING (AUTO-REFRESH: 3s)</span>
+        </div>
+        <h2 style="font-size: 22px; margin: 4px 0;">Incoming Quote Inquiries (Day-Wise Detailed)</h2>
+        <p style="color: var(--slate-600); font-size: 13.5px; margin: 0;">This cockpit auto-detects new client quote submissions, rings an audible alert chime, and displays instant action popups.</p>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button id="test-sound-btn" class="btn btn-secondary" style="font-size: 12.5px;">🔊 Test Chime</button>
+        <button id="refresh-btn" class="btn btn-secondary" style="font-size: 12.5px;">🔄 Refresh Now</button>
+        <a href="inquiries.csv" download class="btn btn-primary" style="font-size: 12.5px;">Export CSV / Excel</a>
+      </div>
+    </div>
+
+    <div class="leads-table-wrap">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>DATE &amp; TIME</th>
+            <th>CUSTOMER NAME</th>
+            <th>COMPANY</th>
+            <th>MOBILE / PHONE</th>
+            <th>EMAIL</th>
+            <th>CITY</th>
+            <th>HARDWARE REQUIRED</th>
+            <th>QTY / TENURE</th>
+            <th>DETAILS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="leads-tbody">
+          <tr>
+            <td colspan="10" class="no-leads">Connecting to lead database...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Instant Popup Alert Modal -->
+  <div class="lead-popup-overlay" id="lead-popup-modal">
+    <div class="lead-popup-box">
+      <div class="lead-popup-header">
+        <div class="lead-popup-title">
+          <span style="font-size: 24px;">🚨</span>
+          <div>
+            <div>NEW QUOTE INQUIRY RECEIVED!</div>
+            <div style="font-size: 12px; font-weight: normal; color: #64748b;" id="popup-time">Just now</div>
+          </div>
+        </div>
+        <span class="live-indicator"><span class="live-dot"></span> URGENT</span>
+      </div>
+
+      <div class="lead-popup-details">
+        <div class="lead-popup-row">
+          <span class="lead-popup-label">Customer Name:</span>
+          <span class="lead-popup-val" id="popup-name">-</span>
+        </div>
+        <div class="lead-popup-row">
+          <span class="lead-popup-label">Company:</span>
+          <span class="lead-popup-val" id="popup-company">-</span>
+        </div>
+        <div class="lead-popup-row">
+          <span class="lead-popup-label">Phone:</span>
+          <span class="lead-popup-val" id="popup-phone">-</span>
+        </div>
+        <div class="lead-popup-row">
+          <span class="lead-popup-label">Email:</span>
+          <span class="lead-popup-val" id="popup-email">-</span>
+        </div>
+        <div class="lead-popup-row">
+          <span class="lead-popup-label">Delivery City:</span>
+          <span class="lead-popup-val" id="popup-city">-</span>
+        </div>
+        <div class="lead-popup-row">
+          <span class="lead-popup-label">Hardware Required:</span>
+          <span class="lead-popup-val" id="popup-hardware" style="color: #2563eb;">-</span>
+        </div>
+        <div class="lead-popup-row">
+          <span class="lead-popup-label">Quantity &amp; Tenure:</span>
+          <span class="lead-popup-val" id="popup-qty">-</span>
+        </div>
+      </div>
+
+      <div class="lead-popup-actions">
+        <a href="#" id="popup-btn-call" class="btn-action-call">📞 Call Client Now</a>
+        <a href="#" id="popup-btn-wa" target="_blank" class="btn-action-wa">💬 WhatsApp Client</a>
+        <button type="button" class="btn-action-dismiss" id="popup-btn-close">Dismiss ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let knownLeadCount = -1;
+    let audioCtx = null;
+
+    // Web Audio Synthesizer Chime (No external mp3 files needed)
+    function playChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        
+        // Tone 1 (High bell)
+        const osc1 = audioCtx.createOscillator();
+        const gain1 = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(880, now); // A5
+        osc1.frequency.exponentialRampToValueAtTime(1760, now + 0.1);
+        gain1.gain.setValueAtTime(0.3, now);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc1.connect(gain1);
+        gain1.connect(audioCtx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.6);
+
+        // Tone 2 (Harmonic ding)
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(1320, now + 0.15); // E6
+        gain2.gain.setValueAtTime(0.35, now + 0.15);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+        osc2.connect(gain2);
+        gain2.connect(audioCtx.destination);
+        osc2.start(now + 0.15);
+        osc2.stop(now + 0.9);
+
+      } catch (e) {
+        console.warn('Audio alert error:', e);
+      }
+    }
+
+    // Browser Push Notification
+    function showBrowserNotification(lead) {
+      if (!("Notification" in window)) return;
+      if (Notification.permission === "granted") {
+        new Notification(`🚨 New BMIT Quote: ${lead.name || 'Client'} (${lead.company || 'N/A'})`, {
+          body: `Hardware: ${lead.product || 'IT Fleet'}\nCity: ${lead.city || 'Pan-India'} | Phone: ${lead.phone || 'N/A'}`,
+          icon: 'assets/bmit-hero.png'
+        });
+      }
+    }
+
+    // Show Pop-up Modal
+    function showPopupAlert(lead) {
+      const modal = document.getElementById('lead-popup-modal');
+      const cleanPhone = (lead.phone || '').replace(/[^0-9]/g, '').slice(-10);
+
+      document.getElementById('popup-time').textContent = `${lead.date || 'Today'} at ${lead.time || 'Just now'}`;
+      document.getElementById('popup-name').textContent = lead.name || 'Client';
+      document.getElementById('popup-company').textContent = lead.company || 'N/A';
+      document.getElementById('popup-phone').textContent = lead.phone || 'N/A';
+      document.getElementById('popup-email').textContent = lead.email || 'N/A';
+      document.getElementById('popup-city').textContent = lead.city || 'N/A';
+      document.getElementById('popup-hardware').textContent = lead.product || 'N/A';
+      document.getElementById('popup-qty').textContent = lead.qty_tenure || lead.tenure_qty || 'N/A';
+
+      document.getElementById('popup-btn-call').href = `tel:${lead.phone || ''}`;
+      document.getElementById('popup-btn-wa').href = `https://wa.me/91${cleanPhone}?text=Hi%20${encodeURIComponent(lead.name || '')},%20this%20is%20Birendra%20Taneja%20from%20BMIT%20InfoTech%20regarding%20your%20quote%20request%20for%20${encodeURIComponent(lead.product || 'IT Hardware')}.`;
+
+      modal.classList.add('active');
+    }
+
+    document.getElementById('popup-btn-close').addEventListener('click', () => {
+      document.getElementById('lead-popup-modal').classList.remove('active');
+    });
+
+    document.getElementById('test-sound-btn').addEventListener('click', () => {
+      playChime();
+    });
+
+    const notifBtn = document.getElementById('enable-notif-btn');
+    if ("Notification" in window) {
+      if (Notification.permission === "granted") {
+        notifBtn.textContent = '🔔 Notifications Active';
+        notifBtn.style.color = '#10b981';
+      } else {
+        notifBtn.addEventListener('click', () => {
+          Notification.requestPermission().then(perm => {
+            if (perm === "granted") {
+              notifBtn.textContent = '🔔 Notifications Active';
+              notifBtn.style.color = '#10b981';
+              new Notification('BMIT Lead Radar Active', { body: 'You will receive instant desktop alerts for incoming quotes.' });
+            }
+          });
+        });
+      }
+    } else {
+      notifBtn.style.display = 'none';
+    }
+
+    async function loadLeads(isPoller = false) {
+      const tbody = document.getElementById('leads-tbody');
+      try {
+        const res = await fetch('inquiries.json?t=' + Date.now());
+        if (!res.ok) throw new Error('No inquiries logged yet.');
+        const data = await res.json();
+        
+        if (!data || data.length === 0) {
+          if (!isPoller) {
+            tbody.innerHTML = '<tr><td colspan="10" class="no-leads">No inquiries received yet. Submit a test quote from the home page!</td></tr>';
+          }
+          knownLeadCount = 0;
+          return;
+        }
+
+        // Detect New Lead Arrival
+        if (knownLeadCount !== -1 && data.length > knownLeadCount) {
+          const newestLead = data[0];
+          playChime();
+          showBrowserNotification(newestLead);
+          showPopupAlert(newestLead);
+        }
+
+        const isNewArrival = knownLeadCount !== -1 && data.length > knownLeadCount;
+        knownLeadCount = data.length;
+
+        tbody.innerHTML = data.map((lead, idx) => `
+          <tr class="${idx === 0 && isNewArrival ? 'new-lead-row' : ''}">
+            <td style="white-space: nowrap; font-family: var(--font-mono); font-size: 11.5px;">
+              <strong>${lead.date || 'Today'}</strong><br>
+              <span style="color: #64748b;">${lead.time || ''}</span>
+            </td>
+            <td><strong>${escapeHtml(lead.name || 'N/A')}</strong></td>
+            <td>${escapeHtml(lead.company || 'N/A')}</td>
+            <td style="font-family: var(--font-mono); font-weight: 700; color: #2563eb;">
+              <a href="tel:${escapeHtml(lead.phone || '')}" style="color: #2563eb;">${escapeHtml(lead.phone || 'N/A')}</a>
+            </td>
+            <td><a href="mailto:${escapeHtml(lead.email || '')}" style="color: #64748b;">${escapeHtml(lead.email || 'N/A')}</a></td>
+            <td><strong>${escapeHtml(lead.city || 'N/A')}</strong></td>
+            <td><span class="badge-lead">${escapeHtml(lead.product || 'N/A')}</span></td>
+            <td>${escapeHtml(lead.qty_tenure || lead.tenure_qty || 'N/A')}</td>
+            <td style="max-width: 220px; font-size: 12px; color: #475569;">${escapeHtml(lead.message || 'None')}</td>
+            <td>
+              <div style="display: flex; gap: 4px;">
+                <a href="tel:${escapeHtml(lead.phone || '')}" class="btn btn-primary" style="font-size: 11px; padding: 4px 8px; border-radius: 4px;">Call</a>
+                <a href="https://wa.me/91${(lead.phone || '').replace(/[^0-9]/g, '').slice(-10)}?text=Hi%20${encodeURIComponent(lead.name || '')},%20this%20is%20BMIT%20InfoTech%20regarding%20your%20hardware%20quote%20inquiry." target="_blank" class="btn btn-amber" style="font-size: 11px; padding: 4px 8px; border-radius: 4px;">WhatsApp</a>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        if (!isPoller) {
+          tbody.innerHTML = '<tr><td colspan="10" class="no-leads">No inquiries recorded yet. Submit a quote form on the website to see it logged here live!</td></tr>';
+        }
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    document.getElementById('refresh-btn').addEventListener('click', () => loadLeads(false));
+    loadLeads(false);
+
+    // Auto-poll every 3 seconds for instant detection
+    setInterval(() => {
+      loadLeads(true);
+    }, 3000);
+  </script>
+</body>
+</html>

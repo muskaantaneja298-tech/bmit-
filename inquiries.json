@@ -1,0 +1,28 @@
+[
+  {
+    "timestamp": "2026-09-15T09:02:14.132Z",
+    "date": "15 Sept 2026",
+    "time": "02:32:14 pm",
+    "name": "Vikram Mehta",
+    "company": "Global Tech Solutions",
+    "phone": "+91 98222 33445",
+    "email": "vikram@globaltech.in",
+    "city": "Mumbai",
+    "product": "Enterprise Servers & Racks",
+    "qty_tenure": "4 Xeon Servers for 1 Year",
+    "message": "Dual Xeon, 128GB ECC RAM with hardware RAID required."
+  },
+  {
+    "timestamp": "2026-09-15T07:50:29.449Z",
+    "date": "15 Sept 2026",
+    "time": "01:20:29 pm",
+    "name": "Rajesh Sharma",
+    "company": "Apex Fintech Ltd",
+    "phone": "+91 98111 22334",
+    "email": "rajesh@apexfintech.in",
+    "city": "Bengaluru",
+    "product": "Laptops & Desktop Workstations",
+    "qty_tenure": "40 Laptops for 6 Months",
+    "message": "Core i7 13th Gen, 32GB RAM, 1TB SSD needed by next Monday."
+  }
+]
