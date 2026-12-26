@@ -315,7 +315,7 @@
 
       <div class="lead-popup-actions">
         <a href="#" id="popup-btn-call" class="btn-action-call">📞 Call Client Now</a>
-        <a href="#" id="popup-btn-wa" target="_blank" class="btn-action-wa">💬 WhatsApp Client</a>
+        <a href="#" id="popup-btn-email" class="btn-action-wa">✉️ Email Client</a>
         <button type="button" class="btn-action-dismiss" id="popup-btn-close">Dismiss ✕</button>
       </div>
     </div>
@@ -391,7 +391,7 @@
       document.getElementById('popup-qty').textContent = lead.qty_tenure || lead.tenure_qty || 'N/A';
 
       document.getElementById('popup-btn-call').href = `tel:${lead.phone || ''}`;
-      document.getElementById('popup-btn-wa').href = `https://wa.me/91${cleanPhone}?text=Hi%20${encodeURIComponent(lead.name || '')},%20this%20is%20Birendra%20Taneja%20from%20BMIT%20InfoTech%20regarding%20your%20quote%20request%20for%20${encodeURIComponent(lead.product || 'IT Hardware')}.`;
+      document.getElementById('popup-btn-email').href = `mailto:${encodeURIComponent(lead.email || '')}?subject=${encodeURIComponent('Re: B M InfoTech & Telecom Hardware Quote Request')}`;
 
       modal.classList.add('active');
     }
@@ -469,7 +469,7 @@
             <td>
               <div style="display: flex; gap: 4px;">
                 <a href="tel:${escapeHtml(lead.phone || '')}" class="btn btn-primary" style="font-size: 11px; padding: 4px 8px; border-radius: 4px;">Call</a>
-                <a href="https://wa.me/91${(lead.phone || '').replace(/[^0-9]/g, '').slice(-10)}?text=Hi%20${encodeURIComponent(lead.name || '')},%20this%20is%20BMIT%20InfoTech%20regarding%20your%20hardware%20quote%20inquiry." target="_blank" class="btn btn-amber" style="font-size: 11px; padding: 4px 8px; border-radius: 4px;">WhatsApp</a>
+                <a href="mailto:${encodeURIComponent(lead.email || '')}?subject=${encodeURIComponent('Re: B M InfoTech & Telecom Hardware Quote Request')}" class="btn btn-amber" style="font-size: 11px; padding: 4px 8px; border-radius: 4px;">Email</a>
               </div>
             </td>
           </tr>

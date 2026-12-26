@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BMIT INFOTECH & TELECOM - ENTERPRISE B2B DESIGN SYSTEM
+   B M InfoTech & Telecom - ENTERPRISE B2B DESIGN SYSTEM
    Professional, Functional, High-Contrast & Business-Oriented
    ========================================================================== */
 
@@ -2141,7 +2141,7 @@ h3 {
   }
 }
 /* ==========================================================================
-   LEAD SUCCESS MODAL (WHATSAPP & EMAIL CONFIRMATION)
+   LEAD SUCCESS MODAL (EMAIL & CALL CONFIRMATION)
    ========================================================================== */
 .modal-backdrop-custom {
   position: fixed;
@@ -2243,31 +2243,6 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.btn-whatsapp-modal {
-  background: #25D366;
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 14.5px;
-  padding: 13px 20px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: var(--transition);
-}
-
-.btn-whatsapp-modal:hover {
-  background: #1EBE5D;
-  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
-}
-
-.btn-whatsapp-modal svg {
-  width: 20px;
-  height: 20px;
-  fill: #FFFFFF;
 }
 
 .btn-close-modal {

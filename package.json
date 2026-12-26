@@ -1,4 +1,12 @@
 {
+  "name": "bmit-infotech",
+  "version": "1.0.0",
+  "description": "B M InfoTech & Telecom Enterprise IT Rentals Portal",
+  "main": "preview-server.js",
+  "scripts": {
+    "start": "node preview-server.js",
+    "dev": "node preview-server.js"
+  },
   "dependencies": {
     "nodemailer": "^10.0.10"
   }

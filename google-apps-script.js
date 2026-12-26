@@ -1,11 +1,11 @@
 /**
  * =========================================================================
- * BMIT INFOTECH & TELECOM - GOOGLE SHEETS & DUAL EMAIL AUTOMATION
+ * B M InfoTech & Telecom - GOOGLE SHEETS & DUAL EMAIL AUTOMATION
  * =========================================================================
  * 
  * Automatically:
  * 1. Logs every lead day-wise into Google Sheets.
- * 2. Sends an instant Admin Email Alert to biren@bmit.co.in with Call/Reply/WhatsApp buttons.
+ * 2. Sends an instant Admin Email Alert to biren@bmit.co.in with Call/Reply buttons.
  * 3. Sends an instant Confirmation Email to the Client acknowledging receipt.
  * =========================================================================
  */
@@ -111,7 +111,7 @@ function sendAdminNotification(data, dateFormatted, timeFormatted) {
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #1e293b; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
       <div style="background: #0f172a; color: #ffffff; padding: 20px;">
-        <h2 style="margin: 0; font-size: 20px; color: #ffffff;">BMIT InfoTech & Telecom</h2>
+        <h2 style="margin: 0; font-size: 20px; color: #ffffff;">B M InfoTech & Telecom</h2>
         <p style="margin: 4px 0 0; font-size: 13px; color: #94a3b8;">Incoming Corporate Hardware Rental Inquiry</p>
       </div>
       
@@ -165,8 +165,7 @@ function sendAdminNotification(data, dateFormatted, timeFormatted) {
 
         <div style="margin-top: 24px; text-align: center;">
           <a href="tel:${data.phone || ''}" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-right: 8px;">📞 Call Client</a>
-          <a href="mailto:${data.email || ''}?subject=Re: BMIT Hardware Rental Quote" style="display: inline-block; background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-right: 8px;">✉️ Reply Email</a>
-          <a href="https://wa.me/91${cleanPhone}" style="display: inline-block; background: #25d366; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">💬 WhatsApp</a>
+          <a href="mailto:${data.email || ''}?subject=Re: BMIT Hardware Rental Quote" style="display: inline-block; background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">✉️ Reply Email</a>
         </div>
       </div>
     </div>
@@ -185,19 +184,19 @@ function sendAdminNotification(data, dateFormatted, timeFormatted) {
 
 // Client Confirmation Email
 function sendClientConfirmation(data) {
-  const subject = `Quote Request Received — BMIT InfoTech & Telecom`;
+  const subject = `Quote Request Received — B M InfoTech & Telecom`;
   
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #1e293b; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
       <div style="background: #0f172a; color: #ffffff; padding: 20px;">
-        <h2 style="margin: 0; font-size: 20px; color: #ffffff;">BMIT InfoTech & Telecom</h2>
+        <h2 style="margin: 0; font-size: 20px; color: #ffffff;">B M InfoTech & Telecom</h2>
         <p style="margin: 4px 0 0; font-size: 13px; color: #94a3b8;">Pan-India Enterprise IT Hardware Rentals</p>
       </div>
       
       <div style="padding: 24px; background: #ffffff;">
         <h3 style="color: #0f172a; margin-top: 0;">Dear ${data.name || 'Valued Client'},</h3>
         <p style="font-size: 14px; line-height: 1.6; color: #334155;">
-          Thank you for reaching out to BMIT InfoTech & Telecom. We have successfully received your quotation request for <strong>${data.product || 'IT Hardware'}</strong> in <strong>${data.city || 'India'}</strong>.
+          Thank you for reaching out to B M InfoTech & Telecom. We have successfully received your quotation request for <strong>${data.product || 'IT Hardware'}</strong> in <strong>${data.city || 'India'}</strong>.
         </p>
         <p style="font-size: 14px; line-height: 1.6; color: #334155;">
           Our senior infrastructure engineering team is currently reviewing your technical specifications and will contact you directly within <strong>2 hours</strong> with an itemized commercial proposal.
@@ -213,7 +212,7 @@ function sendClientConfirmation(data) {
         <p style="font-size: 13px; color: #64748b; margin-bottom: 0;">
           Best Regards,<br>
           <strong>Enterprise Solutions Desk</strong><br>
-          BMIT InfoTech & Telecom
+          B M InfoTech & Telecom
         </p>
       </div>
     </div>

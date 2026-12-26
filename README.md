@@ -1,15 +1,15 @@
-# BMIT InfoTech & Telecom — Enterprise IT Hardware Rentals & Managed Solutions
+# B M InfoTech & Telecom — Enterprise IT Hardware Rentals & Managed Solutions
 
-![BMIT InfoTech](assets/bmit-hero-refined.jpg)
+![B M InfoTech & Telecom](assets/bmit-hero-refined.jpg)
 
-> **Official web portal and infrastructure catalog for BMIT InfoTech & Telecom.**
+> **Official web portal and infrastructure catalog for B M InfoTech & Telecom.**
 > Delivering high-reliability enterprise computer rentals, turnkey IT deployment pipelines, and live event infrastructure across India.
 
 ---
 
 ## 🏢 Corporate Overview
 
-**BMIT InfoTech & Telecom** is an enterprise technology infrastructure partner established in 2010. We eliminate hardware procurement lag by providing scalable, pre-configured IT equipment on flexible commercial models (Short-Term, Medium-Term, Multi-Year OpEx leases) with guaranteed 4-hour SLA support across all major Indian metro clusters.
+**B M InfoTech & Telecom** is an enterprise technology infrastructure partner established in 2010. We eliminate hardware procurement lag by providing scalable, pre-configured IT equipment on flexible commercial models (Short-Term, Medium-Term, Multi-Year OpEx leases) with guaranteed 4-hour SLA support across all major Indian metro clusters.
 
 * **Founder & Managing Director**: Birendra Taneja
 * **Direct Desk**: [+91 9899 215 091](tel:+919899215091)
@@ -99,5 +99,5 @@
 
 ## 📄 License & Copyright
 
-© 2010–2026 **BMIT InfoTech & Telecom**. All rights reserved.
+© 2010–2026 **B M InfoTech & Telecom**. All rights reserved.
 Unauthorized duplication of content, branding, or proprietary infrastructure assets is strictly prohibited.

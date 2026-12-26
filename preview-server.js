@@ -1,7 +1,6 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
 let nodemailer;
 try {
   nodemailer = require('nodemailer');
@@ -30,37 +29,13 @@ if (!fs.existsSync(CSV_FILE)) {
   fs.writeFileSync(CSV_FILE, csvHeaders, 'utf8');
 }
 
-// Function: Send Automated WhatsApp alert to Biren via CallMeBot API
-function sendAutomatedWhatsAppToBiren(data, phone, apiKey) {
-  if (!apiKey || !phone) return;
-  const messageText = 
-    `🚨 *NEW BMIT QUOTE INQUIRY*\n` +
-    `👤 *Client:* ${data.name || 'N/A'}\n` +
-    `🏢 *Company:* ${data.company || 'N/A'}\n` +
-    `📞 *Phone:* ${data.phone || 'N/A'}\n` +
-    `✉️ *Email:* ${data.email || 'N/A'}\n` +
-    `📍 *City:* ${data.city || 'N/A'}\n` +
-    `💻 *Hardware:* ${data.product || 'N/A'}\n` +
-    `📦 *Qty & Tenure:* ${data.qty_tenure || data.tenure_qty || 'N/A'}\n` +
-    `📝 *Notes:* ${data.message || 'None'}`;
-
-  const encodedMsg = encodeURIComponent(messageText);
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&text=${encodedMsg}&apikey=${apiKey}`;
-
-  https.get(url, (res) => {
-    console.log(`[AUTOMATED WHATSAPP DISPATCHED] Status: ${res.statusCode} to Biren (${phone})`);
-  }).on('error', (err) => {
-    console.warn('[WHATSAPP API ERROR]', err.message);
-  });
-}
-
 // Helper: Format HTML Email Template with Action Buttons
 function generateHtmlEmail(data, dateStr, timeStr) {
   const cleanPhone = (data.phone || '').replace(/[^0-9]/g, '').slice(-10);
   return `
     <div style="font-family: Arial, sans-serif; color: #1e293b; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
       <div style="background: #0f172a; color: #ffffff; padding: 20px;">
-        <h2 style="margin: 0; font-size: 20px; color: #ffffff;">BMIT InfoTech & Telecom</h2>
+        <h2 style="margin: 0; font-size: 20px; color: #ffffff;">B M InfoTech & Telecom</h2>
         <p style="margin: 4px 0 0; font-size: 13px; color: #94a3b8;">New Corporate Hardware Rental Inquiry</p>
       </div>
       
@@ -114,8 +89,7 @@ function generateHtmlEmail(data, dateStr, timeStr) {
 
         <div style="margin-top: 24px; text-align: center;">
           <a href="tel:${data.phone || ''}" style="display: inline-block; background: #2563eb; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-right: 8px;">📞 Call Client</a>
-          <a href="mailto:${data.email || ''}?subject=Re: BMIT Hardware Rental Quote" style="display: inline-block; background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-right: 8px;">✉️ Reply Email</a>
-          <a href="https://wa.me/91${cleanPhone}" style="display: inline-block; background: #25d366; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">💬 WhatsApp</a>
+          <a href="mailto:${data.email || ''}?subject=Re: BMIT Hardware Rental Quote" style="display: inline-block; background: #0f172a; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">✉️ Reply Email</a>
         </div>
       </div>
     </div>
@@ -182,11 +156,6 @@ http.createServer((req, res) => {
         fs.writeFileSync(JSON_FILE, JSON.stringify(jsonEntries, null, 2), 'utf8');
 
         console.log(`[LEAD RECEIVED & SAVED] ${dateStr} ${timeStr} | ${data.name} (${data.company}) | Phone: ${data.phone} | City: ${data.city} | ${data.product}`);
-
-        // 3. Send Automated WhatsApp to Biren if CallMeBot API is configured
-        if (data.callmebot_api_key && data.admin_phone) {
-          sendAutomatedWhatsAppToBiren(data, data.admin_phone, data.callmebot_api_key);
-        }
 
         res.writeHead(200, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ 
